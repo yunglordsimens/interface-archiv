@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-21",
+  "updated": "2026-12-02",
   "observations": [
     {
       "id": "001",
@@ -2623,6 +2623,1325 @@
         "payment"
       ],
       "barrier": null
+    },
+    {
+      "id": "022",
+      "title": "Korea Customs ECOS PCCC issuance barrier & non-ARC pre-registration",
+      "subject": "korea-customs-ecos",
+      "category": "Systems",
+      "country": "KR",
+      "service": "Korea Customs Service ECOS (관세청)",
+      "place": "Daejeon (mobile web & Temu)",
+      "date": "2026-09-19",
+      "scenario": "Attempting to obtain a Personal Customs Clearance Code (PCCC / 개인통관고유부호) without an Alien Registration Card (ARC) in order to clear cross-border e-commerce deliveries.",
+      "access": {
+        "requires": [
+          "Resident Registration Number (RRN) or Alien Registration Number (ARC) for standard online issuance",
+          "Passport number, Korean mobile phone number, email address, and planned visit date for Pre-Registration of In-Person Application",
+          "Exact match between Temu order recipient name, Korean phone number, and registered PCCC details"
+        ],
+        "unverified": [
+          "Whether in-person customs office pickup completes PCCC issuance without an ARC",
+          "How long pre-registered applications remain valid after the selected visit date"
+        ]
+      },
+      "media": [
+        {
+          "src": "media/022-1.jpg",
+          "caption": "Korean ECOS mobile portal ('관세청 ECOS') listing '개인통관고유부호 신규발급' (New PCCC issuance) and '조회/정보변경'.",
+          "hash": "861adccccc61ece8"
+        },
+        {
+          "src": "media/022-2.jpg",
+          "caption": "English ECOS portal view ('Frequently Used Services') with 'New issuing of PCCC' and 'Apply for a new PCCC issuance'.",
+          "hash": "969acccccce1e1e8"
+        },
+        {
+          "src": "media/022-3.jpg",
+          "caption": "Identity Verification modal requiring Name, 13-digit Resident Registration Number with Virtual Keypad option, CAPTCHA, and stating 'Alien Registration Number is required for foreigners'.",
+          "hash": "8725414d658d58f8"
+        },
+        {
+          "src": "media/022-4.jpg",
+          "caption": "Integrated Government Login ('AnyID Sign-in') offering Mobile ID, Simple Authentication, Joint Certificate, or Financial Certificate.",
+          "hash": "9e1ba5c880b091e8"
+        },
+        {
+          "src": "media/022-5.jpg",
+          "caption": "Workaround path: 'Pre-Registration of In-Person Application' (Step 1/4) switching from RRN-only to Nationality + Passport Number.",
+          "hash": "9e189898a08c80e8"
+        },
+        {
+          "src": "media/022-6.jpg",
+          "caption": "Pre-Registration Step 4/4 review screen showing Nationality 'Ukraine' alongside passport, name, mobile phone and email fields (personal details blurred).",
+          "hash": "9ec89880918098e8"
+        },
+        {
+          "src": "media/022-7.jpg",
+          "caption": "Dormitory shipping address entry saved inside ECOS pre-registration ('Up to 20 addresses can be registered'; specific dorm room blurred).",
+          "hash": "9681c891f09089e8"
+        },
+        {
+          "src": "media/022-8.jpg",
+          "caption": "Temu Korea post-checkout modal warning that the order will be canceled unless Customs Clearance Information (PCCC, Name, Phone Number) matches Korean customs records (personal details blurred).",
+          "hash": "e02b23232b2b2be8"
+        }
+      ],
+      "observed": [
+        "The Korea Customs Service ECOS portal offers an English toggle, but standard online PCCC issuance stops at an Identity Verification modal demanding a 13-digit Resident Registration Number and stating 'Alien Registration Number is required for foreigners'.",
+        "Government sign-in further routes through 'AnyID Sign-in' (Mobile ID, Simple Authentication, Joint Certificate, Financial Certificate).",
+        "A nested menu ('Pre-Registration of In-Person Application') lets non-ARC foreign nationals apply with Nationality ('Ukraine'), Passport Number, Date of Birth, Korean mobile phone number, email verification, and a 'Planned Visit Date' restricted to one month.",
+        "On Temu Korea checkout, after payment succeeds, a blocking orange modal warns: 'Order will be canceled if the customs clearance information (name, phone number, code) is inconsistent'."
+      ],
+      "confirmed": [],
+      "interpretation": [
+        "Cross-border e-commerce in South Korea effectively enforces government real-name customs identity at checkout: without an ARC, a newcomer cannot pass online AnyID verification and must bridge via an in-person customs pre-registration flow."
+      ],
+      "open": [
+        "Which Korean customs office handles in-person PCCC issuance for Daejeon residents without an ARC?"
+      ],
+      "sources": [],
+      "related": [
+        "017",
+        "031"
+      ],
+      "rights": "Own screenshots. Passport number, full name, phone number, email, specific dorm address and PCCC code are blurred.",
+      "breakdown": {
+        "steps": [
+          {
+            "n": 1,
+            "where": "ECOS Portal",
+            "action": "Switch to English and tap 'New PCCC Issuance'",
+            "text_ko": "개인통관고유부호 신규발급",
+            "text_en": "New issuing of PCCC"
+          },
+          {
+            "n": 2,
+            "where": "Identity Verification modal",
+            "action": "Blocked by RRN / Alien Registration Number + CAPTCHA",
+            "text_ko": "실명인증",
+            "text_en": "Alien Registration Number is required for foreigners"
+          },
+          {
+            "n": 3,
+            "where": "Pre-Registration flow",
+            "action": "Enter Nationality, Passport Number, Korean phone, email and Planned Visit Date",
+            "text_ko": "방문신청 사전등록",
+            "text_en": "Pre-Registration of In-Person Application"
+          },
+          {
+            "n": 4,
+            "where": "Temu post-payment modal",
+            "action": "Confirm PCCC code, name and phone number match customs records to avoid order cancellation",
+            "text_ko": "",
+            "text_en": "To avoid customs clearance failure, please confirm the information below matches the PCC registration details"
+          }
+        ],
+        "elements": [
+          {
+            "name": "Identity Verification gate",
+            "role": "Blocks non-RRN/non-ARC users from instant PCCC issuance",
+            "text_ko": "주민등록번호",
+            "text_en": "Resident Registration Number (Alien Registration Number is required for foreigners)"
+          },
+          {
+            "name": "Pre-registration passport form",
+            "role": "4-step fallback collecting passport, Korean mobile and planned visit date",
+            "text_ko": "사전등록",
+            "text_en": "Pre-Registration Application"
+          },
+          {
+            "name": "Temu PCC confirmation modal",
+            "role": "Validates PCCC, name and phone immediately after payment",
+            "text_ko": "",
+            "text_en": "Order will be canceled if the customs clearance information is inconsistent."
+          }
+        ],
+        "patterns": [
+          "arc-real-name-gate"
+        ]
+      },
+      "layers": [
+        "delivery",
+        "unattended"
+      ],
+      "barrier": "Online PCCC issuance requires an Alien Registration Number (ARC) and AnyID Korean identity verification; foreign residents without an ARC are diverted to a 4-step passport pre-registration for an in-person customs visit while e-commerce checkouts threaten automatic order cancellation without a matching PCCC."
+    },
+    {
+      "id": "023",
+      "title": "Laundry Express 24/7 unmanned laundromat: live occupancy QR, kiosk, AR translation & KakaoTalk receipt",
+      "subject": "laundry-express-gungdong",
+      "category": "Physical",
+      "country": "KR",
+      "service": "Laundry Express / WashFresh (워시프레시 대전궁동점)",
+      "place": "Daejeon, Yuseong-gu, Gung-dong",
+      "date": "2026-09-20",
+      "scenario": "Checking washer and dryer availability remotely by QR code, paying at an unmanned kiosk, translating Korean instructions via phone camera, and receiving live status links via KakaoTalk.",
+      "access": {
+        "requires": [
+          "Physical presence to load laundry and use the kiosk (or QR link for status view)",
+          "Card, Naver Pay, or Korean mobile phone number for prepaid points and KakaoTalk Alimtalk receipts"
+        ],
+        "unverified": [
+          "Whether foreign cards work directly on the kiosk card terminal"
+        ]
+      },
+      "media": [
+        {
+          "src": "media/023-1.jpg",
+          "caption": "Streetfront view of 24-hour unmanned Laundry Express Gung-dong Rodeo branch ('24시간 셀프 빨래방').",
+          "hash": "4581873d19998300"
+        },
+        {
+          "src": "media/023-2.jpg",
+          "caption": "Door sticker labeled '헛걸음 방지 뷰어' ('Viewer to prevent wasted trips') with QR code to check machine availability from home.",
+          "hash": "e8f051b3d50762d9"
+        },
+        {
+          "src": "media/023-3.jpg",
+          "caption": "Mobile web status page at ldrexpress.info showing Washer #1–#3 Available, Dryer #1 End, Dryer #2 '28 mins left', Dryer #3 '17 mins left', plus Naver Pay notice.",
+          "hash": "864515058595a8a6"
+        },
+        {
+          "src": "media/023-4.jpg",
+          "caption": "Wall-mounted 'KIOSK' unit inside the laundromat with customer service number 1577-2871.",
+          "hash": "c4c7e2f2e6e377c7"
+        },
+        {
+          "src": "media/023-5.jpg",
+          "caption": "Kiosk touchscreen splitting '세탁' (Washer 01, 02, 03) and '건조' (Dryer 01, 02, 03) with '자판기물품구매' (vending supplies) at bottom.",
+          "hash": "869baba3879b8f87"
+        },
+        {
+          "src": "media/023-6.jpg",
+          "caption": "iOS Live Text translation overlay on the printed 'Kiosk How to use' poster; manager's mobile number blurred.",
+          "hash": "71c5c4d3b397a38f"
+        },
+        {
+          "src": "media/023-7.jpg",
+          "caption": "Physical washer button panel showing 6 Korean cycles ('1 쾌속코스' through '6 헹굼전용').",
+          "hash": "292727272727278f"
+        },
+        {
+          "src": "media/023-8.jpg",
+          "caption": "Google Lens live camera overlay translating the exact same 6 cycles into English ('1 Rapid course' through '6 Rinse only').",
+          "hash": "09099f1f0f0f1f84"
+        },
+        {
+          "src": "media/023-9.jpg",
+          "caption": "KakaoTalk Alimtalk message from '스마트페이' (SmartPay) confirming ₩5,000 washer credit, prepaid point balance, and linking to 'state.coin-machine.com/842' (personal and manager mobile numbers blurred).",
+          "hash": "d11303030343033b"
+        }
+      ],
+      "observed": [
+        "A printed QR sign on the entrance ('헛걸음 방지 뷰어') opens ldrexpress.info with a live table of every washer and dryer, its capacity (20kg/30kg/35kg), status, and remaining minutes.",
+        "Inside, a numbered 1-2-3 '키오스크 이용방법' wall poster explains the flow alongside a manager mobile number (blurred); non-Korean users bridge it with iOS Live Text and Google Lens overlays.",
+        "After paying or spending points at the kiosk, '스마트페이' sends an automated KakaoTalk Alimtalk receipt showing spent amount, remaining points (2,000 P / 7,000 P), and a live machine-status URL."
+      ],
+      "confirmed": [],
+      "interpretation": [
+        "An unmanned neighborhood laundromat compensates for having zero staff through four stacked interfaces: a pre-visit web QR viewer, a central payment kiosk, KakaoTalk Alimtalk telemetry receipts, and a posted manager mobile number—while foreign users add a fifth layer via live camera translation."
+      ],
+      "open": [
+        "Does state.coin-machine.com update dynamically per customer session or show the same branch dashboard as ldrexpress.info?"
+      ],
+      "sources": [],
+      "related": [
+        "004",
+        "021"
+      ],
+      "rights": "Own photos and screenshots. Personal mobile number and store manager mobile numbers are blurred.",
+      "breakdown": {
+        "steps": [
+          {
+            "n": 1,
+            "where": "Storefront QR / ldrexpress.info",
+            "action": "Scan '헛걸음 방지 뷰어' QR to check live washer/dryer availability before walking over",
+            "text_ko": "헛걸음 방지 뷰어 · 사용가능 / 사용중",
+            "text_en": "Wasted-trip prevention viewer · Available / In use"
+          },
+          {
+            "n": 2,
+            "where": "Wall poster & kiosk",
+            "action": "Load clothes first, then select machine 01–03 and pay or deduct points on the kiosk",
+            "text_ko": "키오스크 이용방법 · 세탁 · 건조",
+            "text_en": "Kiosk how to use · Wash · Dry"
+          },
+          {
+            "n": 3,
+            "where": "Washer panel + Google Lens",
+            "action": "Translate Korean cycle buttons (1–6) with phone camera and press start",
+            "text_ko": "1 쾌속코스 · 2 표준코스 · 3 고급코스",
+            "text_en": "1 Rapid course · 2 Standard course · 3 Advanced course"
+          },
+          {
+            "n": 4,
+            "where": "KakaoTalk Alimtalk",
+            "action": "Receive SmartPay confirmation with live status link and point balance",
+            "text_ko": "알림톡 도착 · 1번 세탁기에 금액이 5,000원이 투입되었습니다",
+            "text_en": "Alimtalk arrived · ₩5,000 inserted into Washer #1"
+          }
+        ],
+        "elements": [
+          {
+            "name": "Live occupancy QR & web table",
+            "role": "Displays real-time availability and remaining minutes per machine",
+            "text_ko": "헛걸음 방지 뷰어 · 남은시간 28분",
+            "text_en": "Wasted-trip prevention viewer · 28 mins left"
+          },
+          {
+            "name": "Google Lens AR overlay",
+            "role": "Replaces Korean cycle labels in-place with English text",
+            "text_ko": "쾌속코스 · 통세척 · 헹굼전용",
+            "text_en": "Rapid course · Tub wash · Rinse only"
+          },
+          {
+            "name": "SmartPay KakaoTalk receipt",
+            "role": "Logs transaction, point balance and live status URL",
+            "text_ko": "보유 포인트 : 2,000 (P)",
+            "text_en": "Point balance: 2,000 (P)"
+          }
+        ],
+        "patterns": [
+          "qr-code-bridge",
+          "live-machine-occupancy-qr",
+          "step-guide-mirrored",
+          "owner-mobile-emergency-contact",
+          "prepaid-wallet-points",
+          "non-friend-safety-bar",
+          "camera-ar-translation-layer"
+        ]
+      },
+      "layers": [
+        "unattended",
+        "payment",
+        "communication"
+      ],
+      "barrier": null
+    },
+    {
+      "id": "024",
+      "title": "CNU campus QR attendance on classroom doors & shuttle bus timetable",
+      "subject": "cnu-campus",
+      "category": "Services",
+      "country": "KR",
+      "service": "Chungnam National University mobile app & student portal",
+      "place": "Daejeon, Chungnam National University",
+      "date": "2026-09-18",
+      "scenario": "Scanning a taped A4 QR code on a lecture hall door to register class attendance in the university app, and scanning a campus bus sign QR to open the shuttle timetable.",
+      "access": {
+        "requires": [
+          "Enrolled CNU student account in the official university mobile app",
+          "Physical presence at the classroom door or shuttle stop to scan the posted QR code"
+        ],
+        "unverified": [
+          "Whether classroom QR codes rotate or verify GPS/Bluetooth proximity inside the app"
+        ]
+      },
+      "media": [
+        {
+          "src": "media/024-1.jpg",
+          "caption": "Printed A4 QR sheet taped onto a classroom door handle listing building ('인문관(문과대학)'), room ('인0124'), and room code ('001240').",
+          "hash": "d31969b1b312093b"
+        },
+        {
+          "src": "media/024-2.jpg",
+          "caption": "CNU mobile app home screen with quick shortcuts ('식단 조회', '출석등록', '학생증/출입증' QR) and campus AI mascot 'AI차차' (student name and ID blurred).",
+          "hash": "6982abbbb3cc9373"
+        },
+        {
+          "src": "media/024-3.jpg",
+          "caption": "Attendance registration screen ('출석등록') displaying course '현대미디어특강 00 (1134-4001)', room, live clock, and 'QR코드로 등록하기' button (instructor name blurred).",
+          "hash": "0d809286c981b170"
+        },
+        {
+          "src": "media/024-4.jpg",
+          "caption": "iOS Translate pop-up converting the room label '인문관(문과대학) 인0124' into 'Humanities Centre (University of Arts and Sciences) In0124'.",
+          "hash": "602b2b2b2d3d5b59"
+        },
+        {
+          "src": "media/024-5.jpg",
+          "caption": "Outdoor campus map board ('충남대학교 셔틀버스(교내 순환 버스) 노선도') with two printed QR codes.",
+          "hash": "3399dcf3ba129499"
+        },
+        {
+          "src": "media/024-6.jpg",
+          "caption": "Mobile web timetable ('순환버스 노선 / 노선 시간표') on cnustudent.cnu.ac.kr opened from the sign QR with browser translation toolbar at top.",
+          "hash": "962160909292b096"
+        }
+      ],
+      "observed": [
+        "Lecture room doors carry plain taped A4 sheets with a large QR code and printed building/room/code metadata.",
+        "Inside the CNU app, '출석등록' (Register attendance) pairs a live server timestamp with three buttons ('출석등록', '중간출석', '퇴실등록') and a 'QR코드로 등록하기' scanner.",
+        "Physical campus shuttle boards embed QR codes that open the mobile timetable at cnustudent.cnu.ac.kr directly in Safari with an instant Korean-to-English browser translation banner."
+      ],
+      "confirmed": [],
+      "interpretation": [
+        "University infrastructure relies on low-cost printed QR sheets taped onto existing doors and boards to bridge physical campus locations directly into authenticated app attendance and web timetables."
+      ],
+      "open": [
+        "Does '중간출석' (mid-class check) require a second scan during multi-hour lectures?"
+      ],
+      "sources": [],
+      "related": [
+        "005"
+      ],
+      "rights": "Own photos and screenshots. Student name, student ID, and instructor name are blurred.",
+      "breakdown": {
+        "steps": [
+          {
+            "n": 1,
+            "where": "Classroom door A4 sheet",
+            "action": "Verify building and room code, then open '출석등록' in the CNU app",
+            "text_ko": "건물 : 인문관(문과대학) · 강의실 : 인0124 · 코드 : 001240",
+            "text_en": "Building: Humanities Hall · Room: In0124 · Code: 001240"
+          },
+          {
+            "n": 2,
+            "where": "CNU App",
+            "action": "Tap 'QR코드로 등록하기' to log entry, mid-class or exit attendance",
+            "text_ko": "출석등록 · 중간출석 · 퇴실등록 · QR코드로 등록하기",
+            "text_en": "Check-in · Mid-check · Check-out · Register with QR code"
+          },
+          {
+            "n": 3,
+            "where": "Campus shuttle board -> Safari",
+            "action": "Scan bus sign QR to view live circular route timetable on cnustudent.cnu.ac.kr",
+            "text_ko": "충남대학교 셔틀버스(교내 순환 버스) 노선도 · 노선 시간표",
+            "text_en": "CNU Shuttle Bus Route Map · Route Timetable"
+          }
+        ],
+        "elements": [
+          {
+            "name": "Classroom door QR sheet",
+            "role": "Taped physical anchor tying room ID to electronic attendance",
+            "text_ko": "코드 : 001240",
+            "text_en": "Code: 001240"
+          },
+          {
+            "name": "Attendance mode pills",
+            "role": "Separates start, mid-class, and departure attendance logs",
+            "text_ko": "출석등록 · 중간출석 · 퇴실등록",
+            "text_en": "Attendance · Mid-attendance · Exit"
+          },
+          {
+            "name": "Shuttle QR timetable",
+            "role": "Bridges physical campus map board to mobile web schedule",
+            "text_ko": "순환버스 노선 · 노선 시간표",
+            "text_en": "Circular bus route · Route timetable"
+          }
+        ],
+        "patterns": [
+          "qr-code-bridge",
+          "superapp-campus-bundle",
+          "camera-ar-translation-layer"
+        ]
+      },
+      "layers": [
+        "communication",
+        "discovery"
+      ],
+      "barrier": null
+    },
+    {
+      "id": "025",
+      "title": "Korean ID photo studio workflow: QR menu, tethered iPad review, live Photoshop retouch & KakaoTalk delivery",
+      "subject": "sajingwan-ongime",
+      "category": "Services",
+      "country": "KR",
+      "service": "사진관온김에 (Sajingwan Ongime photo studio)",
+      "place": "Daejeon",
+      "date": "2026-09-18",
+      "scenario": "Selecting an ID photo package at a local studio, reviewing tethered RAW captures on an iPad, watching live Photoshop retouching on a desk monitor, and receiving high-res and web files in KakaoTalk.",
+      "access": {
+        "requires": [
+          "Physical presence for shooting and retouch review",
+          "KakaoTalk account to scan the studio channel QR and receive digital photo files"
+        ],
+        "unverified": [
+          "Whether the studio sends files by email if a customer has no KakaoTalk account"
+        ]
+      },
+      "media": [
+        {
+          "src": "media/025-1.jpg",
+          "caption": "Laminated English/Korean price sheet (Passport/Visa ₩20,000, Standard ID ₩30,000) beside a yellow KakaoTalk channel QR stand ('사진관온김에') instructing customers to message 'Name / Date of Shooting'.",
+          "hash": "67b6a2a32333a1e0"
+        },
+        {
+          "src": "media/025-2.jpg",
+          "caption": "Tethered iPad running Capture One ('CaptureOne8825.CR2') under a warning sticker ('CCTV 및 화면 센서 작동중' — original file purchase required if photographed); portraits blurred.",
+          "hash": "ed9c969489d9c844",
+          "from_video": true,
+          "t": 13.7
+        },
+        {
+          "src": "media/025-3.jpg",
+          "caption": "Customer-facing iMac running Adobe Photoshop 2025 with '카톡' sticker and SNS/Naver review event cards taped along the monitor bezel; customer portraits and paper slip blurred.",
+          "hash": "8b8b838b8b839983",
+          "from_video": true,
+          "t": 6.8
+        },
+        {
+          "src": "media/025-4.jpg",
+          "caption": "KakaoTalk business channel ('사진관온김에') chat delivering two file versions ('High-resolution file' and 'Web file') with a 3-month retention notice (customer name bubble and photo portraits blurred).",
+          "hash": "4d67040d0f273f1f"
+        }
+      ],
+      "observed": [
+        "The counter menu states 'Photo printing takes 10–15 minutes' and instructs customers to scan a KakaoTalk QR code and send 'Name / Date of Shooting' to receive digital files.",
+        "Above the tethered Capture One iPad, a black-and-red warning states that CCTV and screen sensors are active and photographing the screen requires purchasing the original file.",
+        "At the editing desk, the photographer retouches live in Adobe Photoshop 2025 on an iMac adorned with a '카톡' sign and Naver/SNS review discount cards.",
+        "In KakaoTalk, the studio's verified channel delivers both high-res and web-sized versions in-chat with a 3-month storage warning, under KakaoTalk's 'Add a Channel / Block Notification Messages' header."
+      ],
+      "confirmed": [],
+      "interpretation": [
+        "Instead of building a web client portal or asking for email addresses, the studio uses KakaoTalk Official Channels as its entire CRM, file-transfer inbox, and post-visit retention channel."
+      ],
+      "open": [
+        "Do most Korean portrait studios enforce anti-screen-photography policies via CCTV sensors during iPad selection?"
+      ],
+      "sources": [],
+      "related": [
+        "009"
+      ],
+      "rights": "Own photo, video frames, and screenshot. Customer faces, studio thumbnails, customer name and paper slip details are blurred.",
+      "breakdown": {
+        "steps": [
+          {
+            "n": 1,
+            "where": "Counter price card & QR stand",
+            "action": "Choose ID photo tier (₩20,000–₩30,000) and scan yellow KakaoTalk channel QR",
+            "text_ko": "사진관온김에 · 카톡",
+            "text_en": "Send us a quick message with Name / Date of Shooting"
+          },
+          {
+            "n": 2,
+            "where": "Tethered Capture One iPad",
+            "action": "Review RAW takes under CCTV/screen-sensor notice and pick preferred shot",
+            "text_ko": "CCTV 및 화면 센서 작동중",
+            "text_en": "CCTV and screen sensor active"
+          },
+          {
+            "n": 3,
+            "where": "Dual-screen Photoshop desk",
+            "action": "Watch live retouching while '카톡' and Naver review event stickers sit under the display",
+            "text_ko": "카톡 · 네이버 영수증 리뷰 event",
+            "text_en": "KakaoTalk · Naver receipt review event"
+          },
+          {
+            "n": 4,
+            "where": "KakaoTalk channel chat",
+            "action": "Download High-resolution and Web versions delivered directly inside the chat thread",
+            "text_ko": "사진관온김에",
+            "text_en": "I've sent you the revised files... High-resolution file / Web file"
+          }
+        ],
+        "elements": [
+          {
+            "name": "Counter QR & bilingual menu",
+            "role": "Routes digital delivery into KakaoTalk with a 'Name / Date' prompt",
+            "text_ko": "사진관온김에",
+            "text_en": "Receive Your Digital Photo Files · Send us a quick message with Name / Date of Shooting"
+          },
+          {
+            "name": "Anti-piracy sensor notice",
+            "role": "Deters customers from photographing the preview screen instead of buying originals",
+            "text_ko": "화면 촬영 시에는 원본 구매를 원칙으로 하고 있습니다",
+            "text_en": "If photographing the screen, purchasing the original file is required"
+          },
+          {
+            "name": "KakaoTalk delivery message",
+            "role": "Distributes two resolution tiers with 3-month storage expiration",
+            "text_ko": "",
+            "text_en": "High-resolution file (for keeping) · Web file (lower resolution for online uploads)"
+          }
+        ],
+        "patterns": [
+          "qr-code-bridge",
+          "kakaotalk-file-delivery",
+          "visible-cctv-deterrence",
+          "non-friend-safety-bar"
+        ]
+      },
+      "layers": [
+        "communication",
+        "delivery"
+      ],
+      "barrier": null
+    },
+    {
+      "id": "026",
+      "title": "Global ATM in South Korea: full Russian UI, Braille keypad & enclosed CCTV booth",
+      "subject": "hana-global-atm",
+      "category": "Physical",
+      "country": "KR",
+      "service": "Hana Bank & Woori Bank Global ATMs",
+      "place": "Daejeon & Incheon Airport",
+      "date": "2026-09-16",
+      "scenario": "Withdrawing Korean won with a foreign bank card using the Russian-language interface on Korean bank Global ATMs.",
+      "access": {
+        "requires": [
+          "Physical presence at a bank Global ATM (supporting Visa, Mastercard, JCB, UnionPay)",
+          "Foreign debit/credit card supporting international ATM withdrawals"
+        ],
+        "unverified": [
+          "Whether all Hana Bank Global ATMs or only select branches/airports offer Russian localization"
+        ]
+      },
+      "media": [
+        {
+          "src": "media/026-1.jpg",
+          "caption": "Hana Bank Global ATM inside an enclosed glass booth displaying Visa/Mastercard/JCB/UnionPay marks, hours (08:00–24:00), CCTV operation notice, and delayed-withdrawal anti-phishing sign (reflection blurred).",
+          "hash": "a8e8649998981978"
+        },
+        {
+          "src": "media/026-2.jpg",
+          "caption": "Hana Bank Global ATM Russian-language main operation menu ('Выберите нужную операцию': Выдача наличных / Просмотр баланса) above tactile Braille keypad.",
+          "hash": "35170f390f07fefc"
+        },
+        {
+          "src": "media/026-3.jpg",
+          "caption": "Russian cash-withdrawal keypad ('Введите нужную сумму': 140 0,000 вон) showing ₩10,000-unit multiplier formatting.",
+          "hash": "263e3737360e9cfc"
+        },
+        {
+          "src": "media/026-4.jpg",
+          "caption": "Processing state ('Идет обработка...') on the Woori Bank ATM interface.",
+          "hash": "3803171bcee4cfdf",
+          "from_video": true,
+          "t": 0.5
+        },
+        {
+          "src": "media/026-5.jpg",
+          "caption": "Incheon Airport Woori Bank Global ATM displaying Russian card/receipt pickup prompt ('Получение карты / квитанции') alongside physical '50,000 won crossed-out' sticker.",
+          "hash": "9294cf5e8e3afcec",
+          "from_video": true,
+          "t": 10.2
+        }
+      ],
+      "observed": [
+        "The Hana Bank Global ATM is housed inside a dedicated booth labeled '입출금·통장정리' with green plaques detailing 'CCTV 설치 및 운영안내', '1인당 최고 1억원까지 보호' deposit insurance, and '지연 인출·이체 제도 안내' anti-voice-phishing delays.",
+        "Switching the ATM to Russian translates the full menu ('Выберите нужную операцию': Выдача наличных с кредитного/сберегательного/расчетного счета, Просмотр баланса) and cash keypad ('Введите нужную сумму').",
+        "The input box formats units in Korean 만원 (10,000 KRW) blocks (`[140] 0,000 вон`), requiring foreign users to read Korean ten-thousand increments even inside a Russian UI.",
+        "Both ATMs feature physical tactile Braille keypads and warning graphics (anti-skimming card slot illustration on Hana Bank; crossed-out ₩50,000 banknote sticker on Woori Bank)."
+      ],
+      "confirmed": [],
+      "interpretation": [
+        "Even when Korean banks fully translate ATM screens into Russian for international travelers, Korean numeric grouping (`만원` = 10,000-won unit suffix) and physical cash-note restrictions still leak through the UI."
+      ],
+      "open": [
+        "How many foreign languages does Hana Bank's Global ATM software ship with across Daejeon?"
+      ],
+      "sources": [],
+      "related": [
+        "018"
+      ],
+      "rights": "Own photos and video frames. Author reflection in the ATM booth glass is blurred.",
+      "breakdown": {
+        "steps": [
+          {
+            "n": 1,
+            "where": "Global ATM booth",
+            "action": "Check card network decals (Visa/Mastercard/JCB/UnionPay) and anti-skimming security notice",
+            "text_ko": "입출금·통장정리 · CCTV 설치 및 운영안내",
+            "text_en": "Deposits/Withdrawals · CCTV installation & operation notice"
+          },
+          {
+            "n": 2,
+            "where": "Russian operation menu",
+            "action": "Select account type under 'Выберите нужную операцию'",
+            "text_ko": "",
+            "text_en": "Select desired operation (Cash withdrawal / Balance inquiry)"
+          },
+          {
+            "n": 3,
+            "where": "Amount keypad",
+            "action": "Enter amount in 10,000-KRW units ('0,000 вон') and confirm",
+            "text_ko": "",
+            "text_en": "Enter desired amount · Confirm"
+          },
+          {
+            "n": 4,
+            "where": "Card & receipt slot",
+            "action": "Collect card and receipt before cash dispenses ('Получение карты / квитанции')",
+            "text_ko": "",
+            "text_en": "Card / receipt collection"
+          }
+        ],
+        "elements": [
+          {
+            "name": "10,000-KRW unit keypad",
+            "role": "Appends static '0,000 вон' suffix after user-entered digits",
+            "text_ko": "만원",
+            "text_en": "140 + 0,000 won (= 1,400,000 KRW)"
+          },
+          {
+            "name": "Anti-skimming & ₩50,000 decals",
+            "role": "Physical hardware instructions overlaid on card and cash slots",
+            "text_ko": "오만원권(50,000원) 입금 불가 / 출금 불가",
+            "text_en": "₩50,000 note deposit / withdrawal unavailable"
+          },
+          {
+            "name": "Tactile Braille hardware",
+            "role": "Braille labels along bezel and numeric keypad",
+            "text_ko": "",
+            "text_en": "Braille ATM keypad"
+          }
+        ],
+        "patterns": [
+          "multilingual-atm-booth",
+          "physical-accessibility-hardware",
+          "visible-cctv-deterrence"
+        ]
+      },
+      "layers": [
+        "payment",
+        "unattended"
+      ],
+      "barrier": null
+    },
+    {
+      "id": "027",
+      "title": "Naver Map inline KTX booking: car/seat map, 20-minute auto-assign lock & Daejeon station board",
+      "subject": "naver-map",
+      "category": "Digital",
+      "country": "KR",
+      "service": "Naver Map (네이버 지도) / Korail",
+      "place": "Daejeon to Seoul",
+      "date": "2026-09-24",
+      "scenario": "Searching a Daejeon-to-Seoul intercity route in Naver Map, tapping the inline 'Book' button on a KTX train segment, hitting the 20-minute pre-departure auto-assign cutoff, and boarding via the station LED display.",
+      "access": {
+        "requires": [
+          "Naver account and Korean mobile contact number for passenger entry and 3rd-party Korail/NAVER data consent",
+          "Payment method accepted by Naver / Korail checkout"
+        ],
+        "unverified": [
+          "Whether Naver Map inline KTX checkout accepts foreign-issued cards or requires domestic payment"
+        ]
+      },
+      "media": [
+        {
+          "src": "media/027-1.jpg",
+          "caption": "Naver Map transit results from Daejeon Yuseong-gu to Seoul showing total fares (₩24,600 / ₩24,550) and green 'Book' buttons inline on KTX legs.",
+          "hash": "297bb1897fbc789c"
+        },
+        {
+          "src": "media/027-2.jpg",
+          "caption": "Expanded route map tracing KTX-Sancheon 112 from Daejeon Station to Seoul Station with inline 'Book' action.",
+          "hash": "391bede4393bdc74"
+        },
+        {
+          "src": "media/027-3.jpg",
+          "caption": "In-app KTX Economy car/seat map ('Car 8 Economy · Remaining 33/56 seat(s)') showing forward-facing vs backward-facing seats.",
+          "hash": "6971333717377941"
+        },
+        {
+          "src": "media/027-4.jpg",
+          "caption": "Booking 20 minutes before departure (KTX 068 at 20:46): manual seat picker disabled ('Seat selection is unavailable 20 mi...') and switched to 'Auto assign'.",
+          "hash": "70696375730e5961"
+        },
+        {
+          "src": "media/027-5.jpg",
+          "caption": "Passenger details and required third-party data-sharing consent modal ('Korail' and 'NAVER') before payment (masked name, phone and Dynamic Island thumbnail blurred).",
+          "hash": "71075f3737276351"
+        },
+        {
+          "src": "media/027-6.jpg",
+          "caption": "Physical Daejeon Station Korail departure LED board ('열차출발안내') displaying track numbers and delay minutes.",
+          "hash": "41824c6d2ce833d6"
+        }
+      ],
+      "observed": [
+        "Naver Map integrates Korail KTX ticketing directly inside multimodal transit results via a green 'Book' pill on the rail segment, eliminating the need to open the separate KorailTalk app.",
+        "Inside the embedded webview ('Book ticket'), users browse Economy car tabs (Car 7–Car 11), see remaining seat counts (`33/56 seat(s)`), and pick forward- or backward-facing seats.",
+        "At 20:31 for a 20:46 KTX train, manual seat selection locks out (`Seat selection is unavailable 20 mi...`) and forces `Auto assign`.",
+        "Before paying, a modal collects masked passenger Name/Contact and requires mandatory consent checkboxes to share personal data with both Korail and NAVER."
+      ],
+      "confirmed": [],
+      "interpretation": [
+        "Naver Map acts as a multimodal superapp funnel: it owns the discovery/routing layer while embedding Korail's booking flow, seat constraints, and dual-party data consent right inside the map."
+      ],
+      "open": [
+        "Does booking inside Naver Map allow Apple Pay or foreign Visa/Mastercard, unlike some domestic Korail flows?"
+      ],
+      "sources": [],
+      "related": [
+        "015"
+      ],
+      "rights": "Own screenshots and photo. Masked passenger name, phone number, and Dynamic Island thumbnail are blurred.",
+      "breakdown": {
+        "steps": [
+          {
+            "n": 1,
+            "where": "Naver Map route list",
+            "action": "Compare Best/Fastest intercity options and tap green 'Book' button next to KTX leg",
+            "text_ko": "",
+            "text_en": "Best 2hr 41min · KTX Get on at Daejeon Station · Book"
+          },
+          {
+            "n": 2,
+            "where": "Embedded seat picker",
+            "action": "Choose Car 8 Economy and select forward- or backward-facing seat (or Auto assign within 20 min)",
+            "text_ko": "",
+            "text_en": "Remaining 33/56 seat(s) · Seat selection is unavailable 20 mi..."
+          },
+          {
+            "n": 3,
+            "where": "Passenger consent dialog",
+            "action": "Confirm Name, Contact, and 3rd-party data consent for Korail and NAVER",
+            "text_ko": "",
+            "text_en": "Consent to share personal data with 3rd parties (Korail / NAVER)"
+          },
+          {
+            "n": 4,
+            "where": "Daejeon Station concourse",
+            "action": "Check platform/track ('타는곳') and delay ('지연') on the Korail LED board",
+            "text_ko": "열차출발안내 · 타는곳 · 지연",
+            "text_en": "Train departure info · Track · Delay"
+          }
+        ],
+        "elements": [
+          {
+            "name": "Inline KTX 'Book' CTA",
+            "role": "Launches train ticketing directly from a map transit leg",
+            "text_ko": "",
+            "text_en": "Book"
+          },
+          {
+            "name": "20-minute Auto assign lock",
+            "role": "Disables manual seat map close to departure",
+            "text_ko": "",
+            "text_en": "Seat selection is unavailable 20 mi... · Auto assign"
+          },
+          {
+            "name": "Korail + NAVER consent checkboxes",
+            "role": "Mandatory personal data sharing notice across map and rail operators",
+            "text_ko": "",
+            "text_en": "(REQ.) Consent to share personal data with 3rd parties(Korail) / (NAVER)"
+          }
+        ],
+        "patterns": [
+          "local-map-ecosystem",
+          "in-map-intercity-ticketing"
+        ]
+      },
+      "layers": [
+        "discovery",
+        "payment"
+      ],
+      "barrier": null
+    },
+    {
+      "id": "028",
+      "title": "Hyosung Innovue kiosk at a Vietnamese restaurant: trilingual UI & ₩0 meat-origin tab (XUẤT XỨ)",
+      "subject": "seonbanmi-daejeon",
+      "category": "Physical",
+      "country": "KR",
+      "service": "Seonbanmi (선반미) / Hyosung Innovue kiosk",
+      "place": "Daejeon, Yuseong-gu",
+      "date": "2026-09-25",
+      "scenario": "Ordering Vietnamese dishes and drinks at a self-service Hyosung Innovue kiosk that mixes Korean, Vietnamese and English and stores mandatory ingredient-origin disclosures inside a ₩0 menu tab.",
+      "access": {
+        "requires": [
+          "Physical presence at the restaurant kiosk",
+          "Card accepted at the Hyosung card reader below the screen"
+        ],
+        "unverified": [
+          "Whether the US-flag English switcher translates the 'XUẤT XỨ' origin tiles or only partial menu headers"
+        ]
+      },
+      "media": [
+        {
+          "src": "media/028-1.jpg",
+          "caption": "Hyosung Innovue touchscreen ordering kiosk at Seonbanmi with card slot and thermal receipt slot at the base.",
+          "hash": "32969cac1d9d9e19"
+        },
+        {
+          "src": "media/028-2.jpg",
+          "caption": "BÁNH MÌ category mixing Korean, Vietnamese and English labels ('파테 잠봉 반미 BANH MI PATE ₩ 8,900') with KR/US flag toggle at top right.",
+          "hash": "0b492f2307073303"
+        },
+        {
+          "src": "media/028-3.jpg",
+          "caption": "Drinks category ('ĐỒ UỐNG') listing coconut, soy milk, Red Bull ('BO HUC') and bottled drinks with pagination.",
+          "hash": "1f632b2f2f6b0b0b"
+        },
+        {
+          "src": "media/028-4.jpg",
+          "caption": "Eighth menu tab labeled 'XUẤT XỨ' (Origin) filled with nine placeholder-icon tiles priced at '₩ 0' declaring domestic/imported meat and noodle origins (e.g. '돼지 삼겹살: 벨기에산', '쌀국수: 베트남산').",
+          "hash": "1f1d475f1f1f330b"
+        },
+        {
+          "src": "media/028-5.jpg",
+          "caption": "Checkout Cart screen ('TO GO / HERE', 'Amount to Pay ₩ 5,000') with hand holding printed thermal receipt (owner name, card BIN and approval number blurred).",
+          "hash": "1f2b1b2a2ea60e69"
+        }
+      ],
+      "observed": [
+        "The Hyosung Innovue kiosk displays two rows of category tabs mixing English ('SPECIAL SET') and Vietnamese ('BÚN, PHỞ, NEM', 'BÁNH MÌ', 'ĐỒ UỐNG', 'XUẤT XỨ'), while item cards combine Korean, Vietnamese and English.",
+        "Switching the top-right flag to the US flag leaves most Vietnamese dish names and the 'XUẤT XỨ' origin tiles untranslated.",
+        "The 'XUẤT XỨ' tab repurposes standard product cards with missing-image icons and a price of '₩ 0' to satisfy Korean origin-labeling rules (listing rice noodles from Vietnam, pork belly from Belgium, and beef/noodles domestic)."
+      ],
+      "confirmed": [],
+      "interpretation": [
+        "Because standard kiosk templates lack a dedicated regulatory-disclosure footer, small immigrant-run restaurants adapt an ordinary menu category and ₩0 dummy SKUs to publish mandatory country-of-origin notices."
+      ],
+      "open": [
+        "What happens if a customer actually taps one of the ₩0 'XUẤT XỨ' origin tiles—does it add a ₩0 line to the cart?"
+      ],
+      "sources": [],
+      "related": [
+        "011",
+        "018",
+        "021"
+      ],
+      "rights": "Own photos. Owner name, card prefix and approval number on the printed receipt are blurred.",
+      "breakdown": {
+        "steps": [
+          {
+            "n": 1,
+            "where": "Language toggle",
+            "action": "Tap KR or US flag icon at top right; UI turns into mixed English/Vietnamese/Korean",
+            "text_ko": "",
+            "text_en": "Main · BÁNH MÌ · ĐỒ UỐNG · XUẤT XỨ"
+          },
+          {
+            "n": 2,
+            "where": "XUẤT XỨ tab",
+            "action": "Browse 9 placeholder tiles at ₩ 0 showing origin of rice noodles, pork and beef",
+            "text_ko": "생 쌀국수: 국내산 · 쌀국수: 베트남산 · 돼지 삼겹살: 벨기에산",
+            "text_en": "Fresh rice noodles: Domestic · Rice noodles: Vietnam · Pork belly: Belgium (₩0)"
+          },
+          {
+            "n": 3,
+            "where": "Cart & payment",
+            "action": "Select TO GO or HERE, tap 'Buy now', insert card and take printed receipt",
+            "text_ko": "영수증 · 결제카드",
+            "text_en": "Amount to Pay ₩ 5,000 · Back · Buy now"
+          }
+        ],
+        "elements": [
+          {
+            "name": "KR / US flag switcher",
+            "role": "Switches frame chrome while leaving dish names and origin text mixed",
+            "text_ko": "",
+            "text_en": "TO GO · HERE · Cart · Amount to Pay"
+          },
+          {
+            "name": "XUẤT XỨ ₩0 origin tiles",
+            "role": "Uses standard product cards with ₩0 price for legal meat/noodle origin labeling",
+            "text_ko": "소고기 : 국내산 ₩ 0",
+            "text_en": "Beef: Domestic ₩0"
+          }
+        ],
+        "patterns": [
+          "streetfront-order-kiosk",
+          "mandatory-origin-zero-won-tab"
+        ]
+      },
+      "layers": [
+        "unattended",
+        "payment"
+      ],
+      "barrier": null
+    },
+    {
+      "id": "029",
+      "title": "Korean civic micro-interfaces: lock-screen emergency alert, LED dust face, restroom carbon QR & crosswalk light",
+      "subject": "daejeon-civic-micro",
+      "category": "Systems",
+      "country": "KR",
+      "service": "Yuseong-gu / Ministry of Health and Welfare / KECO",
+      "place": "Daejeon, Yuseong-gu",
+      "date": "2026-09-24",
+      "scenario": "Encountering four municipal and national ambient interfaces across daily life: an iOS Public Safety Alert, a street LED fine-dust indicator pole, a restroom carbon-neutral points QR, and a sidewalk crosswalk projection.",
+      "access": {
+        "requires": [
+          "Physical presence in Yuseong-gu / South Korean mobile network for cell-broadcast alerts",
+          "Korean identity verification expected on cpoint.or.kr signup"
+        ],
+        "unverified": [
+          "Whether cpoint.or.kr membership accepts foreign residents without an ARC or Korean bank account"
+        ]
+      },
+      "media": [
+        {
+          "src": "media/029-1.jpg",
+          "caption": "iOS lock screen displaying a Korean cell-broadcast 'Public Safety Alert' from the Ministry of Health and Welfare ('[보건복지부]') pointing to the e-gen emergency medical portal during Chuseok holidays (background face blurred).",
+          "hash": "233fffc70909058c"
+        },
+        {
+          "src": "media/029-2.jpg",
+          "caption": "Yuseong-gu street pole LED ('미세먼지 알리미') displaying '미세먼지 좋음' (Fine dust: Good) in bright blue/green text at night.",
+          "hash": "0c110e0f39bc72d2",
+          "from_video": true,
+          "t": 0.5
+        },
+        {
+          "src": "media/029-3.jpg",
+          "caption": "Same Yuseong-gu LED indicator cycling to a blue smiling pixel face icon before showing date and time.",
+          "hash": "170f8d9dc9ccd826",
+          "from_video": true,
+          "t": 4.2
+        },
+        {
+          "src": "media/029-4.jpg",
+          "caption": "Public restroom stall notice pairing plumbing disposal pictograms with a '유성구 탄소중립포인트 에너지 참여안내' (Carbon Neutral Points) QR sticker.",
+          "hash": "6ba32d89d9210303"
+        },
+        {
+          "src": "media/029-5.jpg",
+          "caption": "Mobile signup flow at cpoint.or.kr opened from the restroom QR ('회원가입 유형을 선택하세요': 일반회원 / 공공·유관기관 담당자).",
+          "hash": "a6a688f0b2f0b2f2"
+        },
+        {
+          "src": "media/029-6.jpg",
+          "caption": "Sidewalk-projected green LED crosswalk boundary and pedestrian symbols cast onto paving bricks at night.",
+          "hash": "f8fd6da232b73f89",
+          "from_video": true,
+          "t": 0.5
+        }
+      ],
+      "observed": [
+        "Cell-broadcast emergency alerts arrive natively on the phone lock screen in Korean only ('추석 연휴기간 문여는 병·의원 및 약국은 응급의료포털(e-gen홈페이지)에서 확인하세요[보건복지부]').",
+        "A Yuseong-gu street '미세먼지 알리미' (Fine Dust Notifier) cycles through text ('미세먼지 좋음'), an animated smiling face, and live date/time (`9월18일 23:13`).",
+        "Inside a public restroom, a municipal QR sticker invites citizens to join '탄소중립포인트 에너지' at cpoint.or.kr.",
+        "At night crossings, overhead projectors cast bright green LED arrows and pedestrian markings directly onto the sidewalk pavement."
+      ],
+      "confirmed": [],
+      "interpretation": [
+        "Korean local government pushes civic notices and behavior nudges onto ambient surfaces—lock screens, street poles, restroom doors, and pavement—turning everyday waiting moments into touchpoints."
+      ],
+      "open": [
+        "Can foreign exchange students enroll in cpoint.or.kr and redeem carbon-neutral energy points?"
+      ],
+      "sources": [],
+      "related": [
+        "015"
+      ],
+      "rights": "Own photos, video frames, and screenshots. Lock-screen background portrait is blurred.",
+      "breakdown": {
+        "steps": [
+          {
+            "n": 1,
+            "where": "Public restroom sticker -> cpoint.or.kr",
+            "action": "Scan Yuseong-gu Carbon Neutral Points QR to open mobile membership selection",
+            "text_ko": "탄소중립포인트 에너지 참여안내 · 회원가입",
+            "text_en": "Carbon Neutral Points Energy Guide · Sign Up"
+          }
+        ],
+        "elements": [
+          {
+            "name": "Public Safety Alert (재난문자)",
+            "role": "Broadcasts Chuseok open-clinic portal notice directly to lock screens",
+            "text_ko": "추석 연휴기간 문여는 병·의원 및 약국은 응급의료포털(e-gen홈페이지)에서 확인하세요[보건복지부]",
+            "text_en": "Check open hospitals, clinics and pharmacies during Chuseok holiday at the Emergency Medical Portal (e-gen) [Ministry of Health and Welfare]"
+          },
+          {
+            "name": "Fine-dust LED pole",
+            "role": "Communicates air quality via color, Korean label and pixel smiley face",
+            "text_ko": "미세먼지 좋음 · 미세먼지 알리미",
+            "text_en": "Fine dust: Good · Fine Dust Notifier"
+          },
+          {
+            "name": "Sidewalk LED projection",
+            "role": "Projects green crossing lines and icons onto paving tiles at night",
+            "text_ko": "",
+            "text_en": "Sidewalk crosswalk light projection"
+          }
+        ],
+        "patterns": [
+          "qr-code-bridge",
+          "civic-qr-incentive-loop"
+        ]
+      },
+      "layers": [
+        "communication",
+        "unattended"
+      ],
+      "barrier": null
+    },
+    {
+      "id": "030",
+      "title": "CatchTable restaurant discovery, live waitlist status & English booking flow",
+      "subject": "catchtable",
+      "category": "Digital",
+      "country": "KR",
+      "service": "CatchTable (캐치테이블)",
+      "place": "Daejeon & Seoul (mobile app)",
+      "date": "2026-11-22",
+      "scenario": "Browsing curated Michelin Guide and price-tier dining lists in English, checking live waitlist counts in Daejeon, and filtering by date, time and party size.",
+      "access": {
+        "requires": [
+          "CatchTable app (English UI selectable via ENG toggle)",
+          "Registered account for table reservations or remote waitlist entry"
+        ],
+        "unverified": [
+          "Whether joining a paid reservation or remote waitlist in CatchTable Global/KR requires a Korean mobile number or Korean card"
+        ]
+      },
+      "media": [
+        {
+          "src": "media/030-1.jpg",
+          "caption": "Michelin Guide co-branded hub inside CatchTable showing Seoul/Busan star filters and horizontal 7-day availability strip (`Closed / Full`).",
+          "hash": "e19eeab8b2809296",
+          "from_video": true,
+          "t": 1.0
+        },
+        {
+          "src": "media/030-2.jpg",
+          "caption": "Home/Explore view with 'ENG' language toggle, 'Affordable K-BBQ Top 50' carousel, and 'Browse by Price' tabs (`₩`, `₩₩`, `₩₩₩`, `₩₩₩₩`).",
+          "hash": "6898f8a0628a83aa",
+          "from_video": true,
+          "t": 49.0
+        },
+        {
+          "src": "media/030-3.jpg",
+          "caption": "Date, Time, and Party Size filter sheet (Nov 2026 calendar, party size 2–20+, 30-minute time slots).",
+          "hash": "e007b000a2a0a2f6",
+          "from_video": true,
+          "t": 61.0
+        },
+        {
+          "src": "media/030-4.jpg",
+          "caption": "Daejeon search results displaying live 'Current Wait: 0 Parties' status badges alongside Sort modal (`Recommended`, `Lunch/Dinner Price`, `Highest Rated`).",
+          "hash": "e105f88701838783",
+          "from_video": true,
+          "t": 73.0
+        },
+        {
+          "src": "media/030-5.jpg",
+          "caption": "'My Dining' tab split into 'Scheduled', 'Visited', and 'Cancel No-show'.",
+          "hash": "f0ae829692b2b2a8",
+          "from_video": true,
+          "t": 1.0
+        },
+        {
+          "src": "media/030-6.jpg",
+          "caption": "Settings menu exposing 'Country & Language' and 'Notice & Terms'.",
+          "hash": "e081898000000000",
+          "from_video": true,
+          "t": 29.0
+        }
+      ],
+      "observed": [
+        "CatchTable's English interface ('ENG' dropdown in the search bar) localizes editorial lists ('Michelin Guide', 'Dessert Cafe & Brunch Top 50', 'Affordable K-BBQ Top 50') and price filters (`₩` to `₩₩₩₩`).",
+        "Restaurant cards embed a 7-day booking strip showing 'Closed' or 'Full' per day on reservation venues, and a live 'Current Wait: 0 Parties' pill on walk-in waitlist venues in Daejeon.",
+        "'My Dining' explicitly tracks 'Cancel No-show' as a top-level status tab alongside 'Scheduled' and 'Visited'."
+      ],
+      "confirmed": [],
+      "interpretation": [
+        "CatchTable merges discovery, real-time physical queue status, and pre-booked dining into a single English-capable restaurant layer, turning restaurant waiting lines into browsable app state."
+      ],
+      "open": [
+        "Do Daejeon restaurants with 'Current Wait' badges require a Korean 010 number when entering the queue from outside?"
+      ],
+      "sources": [],
+      "related": [
+        "015",
+        "027"
+      ],
+      "rights": "Own screen recording frames. Auto-generated profile nickname omitted from published frames.",
+      "breakdown": {
+        "steps": [
+          {
+            "n": 1,
+            "where": "Home / Explore",
+            "action": "Browse editorial hubs (Michelin Guide, Top 50) or price tiers (₩–₩₩₩₩) in English",
+            "text_ko": "",
+            "text_en": "Michelin Guide · Browse by Price"
+          },
+          {
+            "n": 2,
+            "where": "Filter & Sort sheets",
+            "action": "Pick Date, Party Size, Time slot and sort by price or rating",
+            "text_ko": "",
+            "text_en": "Date · Time · guests · Sort"
+          },
+          {
+            "n": 3,
+            "where": "Daejeon venue cards",
+            "action": "Check live 'Current Wait: 0 Parties' status before visiting",
+            "text_ko": "",
+            "text_en": "Current Wait: 0 Parties"
+          }
+        ],
+        "elements": [
+          {
+            "name": "Live waitlist badge",
+            "role": "Shows real-time physical queue count directly on search result cards",
+            "text_ko": "",
+            "text_en": "Current Wait: 0 Parties"
+          },
+          {
+            "name": "7-day availability strip",
+            "role": "Displays Closed/Full status per calendar date without opening the venue page",
+            "text_ko": "",
+            "text_en": "Closed · Full"
+          },
+          {
+            "name": "Cancel No-show tab",
+            "role": "Tracks user cancellations and no-shows alongside Scheduled and Visited",
+            "text_ko": "",
+            "text_en": "Scheduled · Visited · Cancel No-show"
+          }
+        ],
+        "patterns": [
+          "remote-queue-waitlist",
+          "local-map-ecosystem"
+        ]
+      },
+      "layers": [
+        "discovery"
+      ],
+      "barrier": null
+    },
+    {
+      "id": "031",
+      "title": "Meta Club login & identity verification gate: PASS carrier check, Kakao Certificate & ARC scan barrier",
+      "subject": "metaclub",
+      "category": "Digital",
+      "country": "KR",
+      "service": "Meta Club (메타클럽)",
+      "place": "Daejeon (mobile app)",
+      "date": "2026-11-22",
+      "scenario": "Attempting to log in or verify identity in Meta Club through four authentication methods—PASS mobile carrier check, Kakao Certificate, mobile RRN form, and Alien Registration Card (ARC) camera scan.",
+      "access": {
+        "requires": [
+          "Korean mobile carrier (SKT, KT, LG U+, or MVNO) with registered Korean Resident Registration Number / ARC for PASS or SMS verification",
+          "Physical Alien Registration Card (ARC) for camera OCR scan login ('외국인등록증으로 로그인')"
+        ],
+        "unverified": [
+          "Whether email login ('이메일로 로그인') bypasses PASS/ARC verification when charging MetaMoney for dorm laundry"
+        ]
+      },
+      "media": [
+        {
+          "src": "media/031-1.jpg",
+          "caption": "Meta Club login method picker ('로그인 방식을 선택해주세요') offering 4 paths: Kakao Account, Mobile Phone Verification, Email, and Alien Registration Card ('외국인등록증으로 로그인').",
+          "hash": "618180a0a0900000",
+          "from_video": true,
+          "t": 16.0
+        },
+        {
+          "src": "media/031-2.jpg",
+          "caption": "NICE / PASS identity verification selector ('PASS Quick and secure with PASS!' vs 'SMS Verify with SMS').",
+          "hash": "e19289928a00c202",
+          "from_video": true,
+          "t": 26.0
+        },
+        {
+          "src": "media/031-3.jpg",
+          "caption": "PASS form requesting 'Date of birth/ Gender' in Korean 6-digit YYMMDD + 1st gender/foreigner digit format (`YYMMDD - [ ] ******`; name blurred).",
+          "hash": "e189a49401929696",
+          "from_video": true,
+          "t": 36.0
+        },
+        {
+          "src": "media/031-4.jpg",
+          "caption": "Kakao Certificate Issuance consent prompt triggered during Meta Club verification (email blurred).",
+          "hash": "e1968284000090b2",
+          "from_video": true,
+          "t": 46.0
+        },
+        {
+          "src": "media/031-5.jpg",
+          "caption": "Mobile carrier SMS verification screen requiring Name, 6-digit ID Number + gender digit, carrier (SKT), and Mobile phone number.",
+          "hash": "60800802b0000000",
+          "from_video": true,
+          "t": 56.0
+        },
+        {
+          "src": "media/031-6.jpg",
+          "caption": "ARC scan instruction screen ('외국인등록증을 준비해 주세요' — Prepare your Alien Registration Card, check expiry, use a dark background and avoid glare).",
+          "hash": "e08068c080008aaa",
+          "from_video": true,
+          "t": 61.0
+        },
+        {
+          "src": "media/031-7.jpg",
+          "caption": "Camera OCR capture frame ('For accurate recognition, capture within the designated area') with 'Enter manually' fallback at bottom.",
+          "hash": "f00e0fc004314dcd",
+          "from_video": true,
+          "t": 106.0
+        }
+      ],
+      "observed": [
+        "Meta Club's login menu splits identity methods into four tiers: Kakao Account ('3초만에 로그인!!'), Mobile Phone Verification, Email, and a dedicated '외국인등록증으로 로그인' (Log in with Alien Registration Card).",
+        "Choosing PASS or SMS opens NICE identity verification requiring a Korean 7-digit YYMMDD + first-digit Resident/Alien Registration prefix (`YYMMDD - [ ] ******`) tied to SKT/KT/LG U+.",
+        "Choosing Kakao triggers a mandatory 'Kakao Certificate Issuance' consent screen before returning to Meta Club.",
+        "Choosing ARC login opens an OCR document-scan guide ('외국인등록증을 준비해 주세요') followed by a camera bounding box requiring a physical ARC card."
+      ],
+      "confirmed": [],
+      "interpretation": [
+        "Even a campus utility app used to pay for dormitory washing machines (004) wraps account access in South Korea's carrier-linked real-name stack (PASS / NICE / Kakao Certificate) and requires a physical ARC scan for foreign residents."
+      ],
+      "open": [
+        "Does tapping 'Enter manually' on the ARC camera screen accept a passport or still strictly validate a 13-digit Korean ARC number?"
+      ],
+      "sources": [],
+      "related": [
+        "004",
+        "006",
+        "007",
+        "022"
+      ],
+      "rights": "Own screen recording frames. Personal name and email address are blurred.",
+      "breakdown": {
+        "steps": [
+          {
+            "n": 1,
+            "where": "Login method list",
+            "action": "Choose between Kakao, Phone verification, Email, or ARC login",
+            "text_ko": "로그인 방식을 선택해주세요 · 외국인등록증으로 로그인",
+            "text_en": "Select login method · Log in with Alien Registration Card"
+          },
+          {
+            "n": 2,
+            "where": "PASS / NICE verification",
+            "action": "Enter full name, YYMMDD + 1st ID digit, carrier and Korean phone number",
+            "text_ko": "",
+            "text_en": "Enter your Date of birth/ Gender · Verify your identity using your own mobile phone number"
+          },
+          {
+            "n": 3,
+            "where": "ARC scan prompt",
+            "action": "Place physical Alien Registration Card on a dark surface inside the camera frame",
+            "text_ko": "외국인등록증을 준비해 주세요 · 어두운 배경에서 인식이 잘 돼요.",
+            "text_en": "Please prepare your Alien Registration Card · Recognition works best on a dark background."
+          }
+        ],
+        "elements": [
+          {
+            "name": "4-option login menu",
+            "role": "Separates foreigners into an explicit '외국인등록증으로 로그인' button",
+            "text_ko": "카카오계정으로 로그인 · 휴대폰 인증으로 로그인 · 이메일로 로그인 · 외국인등록증으로 로그인",
+            "text_en": "Kakao · Mobile verification · Email · Alien Registration Card"
+          },
+          {
+            "name": "YYMMDD + 1-digit ID mask",
+            "role": "Enforces Korean RRN/ARC structure across PASS and SMS forms",
+            "text_ko": "",
+            "text_en": "YYMMDD - [ ] ******"
+          },
+          {
+            "name": "ARC OCR camera frame",
+            "role": "Captures physical residence card with 'Enter manually' link",
+            "text_ko": "외국인등록증을 준비해 주세요",
+            "text_en": "For accurate recognition, capture within the designated area."
+          }
+        ],
+        "patterns": [
+          "arc-real-name-gate",
+          "superapp-campus-bundle"
+        ]
+      },
+      "layers": [
+        "payment",
+        "unattended"
+      ],
+      "barrier": "Full identity verification and ARC login require either a PASS/Korean-carrier-linked real-name number (YYMMDD + 7th ID digit) or photographing a physical Alien Registration Card (ARC)."
     }
   ],
   "author_access": [
@@ -2797,6 +4116,42 @@
     "customer-postit-wall": {
       "label": "Customer Post-it wall beside unmanned checkout",
       "description": "An unstaffed neighborhood shop surrounds its self-checkout kiosk with handwritten visitor sticky notes, creating social presence without staff."
+    },
+    "arc-real-name-gate": {
+      "label": "ARC / RRN real-name verification gate",
+      "description": "Online portals, e-commerce customs forms and apps block foreign users who lack a Korean Resident Registration Number or Alien Registration Card (ARC)."
+    },
+    "live-machine-occupancy-qr": {
+      "label": "QR link to live machine occupancy viewer",
+      "description": "An unmanned laundromat posts a door QR code ('헛걸음 방지 뷰어') opening a mobile web page with live washer/dryer remaining-minute counters."
+    },
+    "camera-ar-translation-layer": {
+      "label": "Camera / Live Text translation overlay on physical signage",
+      "description": "Non-Korean users overlay iOS Live Text or Google Lens translation directly onto Korean kiosk posters and washer control panels."
+    },
+    "kakaotalk-file-delivery": {
+      "label": "Business file delivery via KakaoTalk channel",
+      "description": "A local shop routes customers from a counter QR code to its KakaoTalk channel and delivers finished digital files straight into the chat."
+    },
+    "multilingual-atm-booth": {
+      "label": "Multi-language ATM interface inside enclosed CCTV booth",
+      "description": "A bank Global ATM provides full foreign-language flows (such as Russian) inside a glass booth posted with CCTV and voice-phishing notices."
+    },
+    "in-map-intercity-ticketing": {
+      "label": "Intercity train booking embedded inside map route",
+      "description": "A transit route result exposes an inline 'Book' button that opens live train car/seat selection and payment inside the map app."
+    },
+    "mandatory-origin-zero-won-tab": {
+      "label": "Legal origin declarations disguised as ₩0 kiosk category",
+      "description": "A restaurant ordering kiosk satisfies food-origin labeling law by placing ingredient origins inside a separate menu tab of ₩0 placeholder tiles."
+    },
+    "civic-qr-incentive-loop": {
+      "label": "Municipal eco-incentive QR in public spaces",
+      "description": "Public facilities post QR stickers linking directly to government signup portals such as carbon-neutral energy points (cpoint.or.kr)."
+    },
+    "remote-queue-waitlist": {
+      "label": "Live restaurant waitlist counter in discovery app",
+      "description": "A dining discovery app displays real-time queue counts ('Current Wait: 0 Parties') alongside map filters and reservation calendars."
     }
   },
   "schema_version": "0.4",
@@ -2896,6 +4251,54 @@
       "kind": "store",
       "operator": "Gumeonggage Ajeossi",
       "place": "Daejeon"
+    },
+    "korea-customs-ecos": {
+      "name": "Korea Customs Service ECOS (관세청)",
+      "kind": "website",
+      "operator": "Korea Customs Service (관세청)",
+      "place": ""
+    },
+    "laundry-express-gungdong": {
+      "name": "Laundry Express / WashFresh Gung-dong",
+      "kind": "store",
+      "operator": "Laundry Express / SmartPay",
+      "place": "Daejeon"
+    },
+    "cnu-campus": {
+      "name": "Chungnam National University campus & app",
+      "kind": "service",
+      "operator": "Chungnam National University",
+      "place": "Daejeon"
+    },
+    "sajingwan-ongime": {
+      "name": "Sajingwan Ongime (사진관온김에)",
+      "kind": "store",
+      "operator": "사진관온김에",
+      "place": "Daejeon"
+    },
+    "hana-global-atm": {
+      "name": "Hana Bank & Woori Bank Global ATMs",
+      "kind": "device",
+      "operator": "Hana Bank / Woori Bank",
+      "place": "Daejeon / Incheon"
+    },
+    "seonbanmi-daejeon": {
+      "name": "Seonbanmi (선반미)",
+      "kind": "store",
+      "operator": "Seonbanmi",
+      "place": "Daejeon"
+    },
+    "daejeon-civic-micro": {
+      "name": "Yuseong-gu & Ministry civic micro-interfaces",
+      "kind": "service",
+      "operator": "Yuseong-gu / Ministry of Health and Welfare / KECO",
+      "place": "Daejeon"
+    },
+    "catchtable": {
+      "name": "CatchTable (캐치테이블)",
+      "kind": "app",
+      "operator": "Wad Corp",
+      "place": ""
     }
   },
   "layers": {
